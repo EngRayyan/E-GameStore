@@ -2,12 +2,14 @@
 using E_GameStore.Context;
 using E_GameStore.Dtos;
 using E_GameStore.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration.UserSecrets;
 
 namespace E_GameStore.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class GameController : ControllerBase // This class is used to handle the requests related to the games. It contains the methods to get all the games, get a game by filtering, create a game, delete a game, and update a game.

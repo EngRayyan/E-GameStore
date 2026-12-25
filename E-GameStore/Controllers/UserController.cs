@@ -3,11 +3,13 @@ using E_GameStore.Context;
 using E_GameStore.Dtos;
 using E_GameStore.Dtos.User;
 using E_GameStore.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace E_GameStore.Controllers
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class UserController : ControllerBase
@@ -17,6 +19,7 @@ namespace E_GameStore.Controllers
         {
             _dBCotext = dBCotext;
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet("GetAllUsers")]
         public IActionResult GetAllUsers()
         {
@@ -28,6 +31,7 @@ namespace E_GameStore.Controllers
                         }).ToList();
             return Ok(users);
         }
+        [Authorize(Roles = "Admin")]
         [HttpGet("GetUserById/{id}")]
         public IActionResult GetUserById(int id)
         {
