@@ -5,7 +5,7 @@
         public int Id { get; set; }
         public string username { get; set; }    
         public string email { get; set; }
-        public string hashedpassword { get; set; }
+        public string hashedPassword { get; set; }
         public bool isAdmin { get; set; }
     }
 }

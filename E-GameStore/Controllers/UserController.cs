@@ -28,6 +28,7 @@ namespace E_GameStore.Controllers
                 var users = (from u in _dBCotext.Users
                              select new UserDto
                              {
+                                 Id=u.Id,
                                  username = u.username,
                                  email = u.email
                              }).ToList();
@@ -63,33 +64,7 @@ namespace E_GameStore.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
-        [HttpPost("CreateUser")]
-        public IActionResult CreateUser([FromBody] RegisterDto userDto)
-        {
-            try
-            {
-                if (userDto == null)
-                {
-                    return BadRequest();
-                }
-                if (_dBCotext.Users.Any(u => u.email == userDto.email))
-                    return BadRequest("Email already exists");
-                var user = new User
-                {
-                    username = userDto.username,
-                    email = userDto.email
-                };
-                user.hashedpassword = BCrypt.HashPassword(userDto.password);
-                _dBCotext.Users.Add(user);
-                _dBCotext.SaveChanges();
-                var resultDto = new UserDto { username = user.username, email = user.email }; // Create a new UserDto object to return the created user's details without the password.
-                return CreatedAtAction(nameof(GetUserById), new { id = user.Id }, resultDto);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(500, $"Internal server error: {ex.Message}");
-            }
-        }
+      
         [HttpDelete("DeleteUser/{id}")]
         public IActionResult DeleteUser(int id)
         {
@@ -102,7 +77,7 @@ namespace E_GameStore.Controllers
                 }
                 _dBCotext.Users.Remove(user);
                 _dBCotext.SaveChanges();
-                return NoContent();
+                return Ok("Done");
             }
             catch (Exception ex)
             {
@@ -121,7 +96,7 @@ namespace E_GameStore.Controllers
                 }
                 user.username = userDto.username;
                 user.email = userDto.email;
-                user.hashedpassword = BCrypt.HashPassword(userDto.password);
+                user.hashedPassword = BCrypt.HashPassword(userDto.password);
                 _dBCotext.SaveChanges();
                 return Ok(new UserDto { username = user.username, email = user.email });
             }
@@ -130,5 +105,6 @@ namespace E_GameStore.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
+        
     }
 }

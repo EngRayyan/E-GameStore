@@ -129,7 +129,7 @@ namespace E_GameStore.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("hashPassword")
+                    b.Property<string>("hashedPassword")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -155,7 +155,7 @@ namespace E_GameStore.Migrations
                         {
                             Id = 1,
                             email = "admin@example.com",
-                            hashPassword = "$2a$11$XWwj8tbRJ5THfatuWSihn.K77BKtiEfw/ttZWwwioRhtV3l.CaG7W",
+                            hashedPassword = "$2a$11$XpugpmCN8ps/NdVOSquAd.x1fiwUkfea6StbXY7f2ly8PLn2RRGte",
                             isAdmin = true,
                             username = "admin"
                         });

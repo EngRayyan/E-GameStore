@@ -28,13 +28,12 @@ namespace E_GameStore.Controllers
             {
                 return BadRequest();
             }
-
             var user = _dBCotext.Users.FirstOrDefault(u => u.email == loginDto.email || u.username ==loginDto.username);
             if (user == null)
             {
                 return Unauthorized(new Exception("User not found"));
             }
-            if(!BCrypt.Verify(loginDto.password, user.hashedpassword))
+            if (!BCrypt.Verify(loginDto.password, user.hashedPassword))
             {
                 return Unauthorized(new Exception("Invalid password"));
             }
@@ -58,7 +57,7 @@ namespace E_GameStore.Controllers
             {
                 username = registerDto.username,
                 email = registerDto.email,
-                hashedpassword = hashedPassword,
+                hashedPassword = hashedPassword,
                 isAdmin = false
             };
             _dBCotext.Users.Add(user);

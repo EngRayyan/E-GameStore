@@ -23,9 +23,9 @@ namespace E_GameStore.Context
                 new LookUp { Id = 5, majorId=0,minorId=5,name="Racing"},
                 new LookUp { Id = 6, majorId=0,minorId=6,name="Sport"}
             );
-            //string hashedPassword = BCrypt.HashPassword("admin123")="$2a$11$XWwj8tbRJ5THfatuWSihn.K77BKtiEfw/ttZWwwioRhtV3l.CaG7W";
+            //string hashedPassword = BCrypt.HashPassword("admin123")="$2a$11$XpugpmCN8ps/NdVOSquAd.x1fiwUkfea6StbXY7f2ly8PLn2RRGte";
             modelBuilder.Entity<User>().HasData(
-                new User {Id=1, username="admin", email="admin@example.com", hashPassword= "$2a$11$XWwj8tbRJ5THfatuWSihn.K77BKtiEfw/ttZWwwioRhtV3l.CaG7W", isAdmin=true }
+                new User { Id = 1, username = "admin", email = "admin@example.com", hashedPassword = "$2a$11$XpugpmCN8ps/NdVOSquAd.x1fiwUkfea6StbXY7f2ly8PLn2RRGte", isAdmin = true }
                 );
             modelBuilder.Entity<User>().HasIndex(u => u.username).IsUnique();
             modelBuilder.Entity<User>().HasIndex(u => u.email).IsUnique();
