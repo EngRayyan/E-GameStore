@@ -78,7 +78,7 @@ namespace E_GameStore.Migrations
                             Id = 1,
                             majorId = 0,
                             minorId = 1,
-                            name = "Catagory"
+                            name = "Category"
                         },
                         new
                         {

@@ -1,11 +1,9 @@
-﻿using BCryptNet;
-using E_GameStore.Context;
+﻿using E_GameStore.Context;
 using E_GameStore.Dtos;
 using E_GameStore.Models;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration.UserSecrets;
+
 
 namespace E_GameStore.Controllers
 {
@@ -53,9 +51,10 @@ namespace E_GameStore.Controllers
                                username = u.username,
                                category = lookup.name
                            };
-                if (game == null)
+                var gameList = game.ToList();
+                if (!gameList.Any())
                 {
-                    return NotFound();
+                    return NotFound(new { Message = "No games found matching the criteria" });
                 }
                 return Ok(game);
             }
@@ -76,7 +75,7 @@ namespace E_GameStore.Controllers
                     userId = gameDto.userId,
                     categoryId = gameDto.categoryId
                 };
-                if (game == null)
+                if (gameDto == null)
                 {
                     return BadRequest();
                 }
@@ -94,7 +93,7 @@ namespace E_GameStore.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
-        [HttpDelete("DeleteGame:{QRCode}")]
+        [HttpDelete("DeleteGame/{QRCode}")]
         public IActionResult DeleteGame(int QRCode)
         {
             try
@@ -113,7 +112,7 @@ namespace E_GameStore.Controllers
                 return StatusCode(500, $"Internal server error: {ex.Message}");
             }
         }
-        [HttpPut("UpdateGame:{QRCode}")]
+        [HttpPut("UpdateGame/{QRCode}")]
         public IActionResult UpdateGame(int QRCode, [FromBody] CreateGameDto gameDto)
         {
             try
@@ -121,12 +120,12 @@ namespace E_GameStore.Controllers
                 var game = _dBCotext.Games.FirstOrDefault(g => g.QRCode == QRCode);
                 if (game == null)
                 {
-                    return NotFound();
+                    return NotFound(new { Message = "Game not found" });
                 }
                 game.gameName = gameDto.gameName;
                 game.price = gameDto.price;
-                game.userId = gameDto.userId;
-                game.categoryId = gameDto.categoryId;
+                game.userId = gameDto.userId == 0 ? null : gameDto.userId;
+                game.categoryId = gameDto.categoryId == 0 ? null : gameDto.categoryId;
                 _dBCotext.SaveChanges();
                 return Ok(game);
             }

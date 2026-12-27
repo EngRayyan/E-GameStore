@@ -3,7 +3,6 @@ using E_GameStore.Context;
 using E_GameStore.Dtos;
 using E_GameStore.Dtos.Auth;
 using E_GameStore.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
@@ -31,11 +30,11 @@ namespace E_GameStore.Controllers
             var user = _dBCotext.Users.FirstOrDefault(u => u.email == loginDto.email || u.username ==loginDto.username);
             if (user == null)
             {
-                return Unauthorized(new Exception("User not found"));
+                return Unauthorized(new { Message = "User not found" });
             }
             if (!BCrypt.Verify(loginDto.password, user.hashedPassword))
             {
-                return Unauthorized(new Exception("Invalid password"));
+                return Unauthorized(new { Message = "Invalid password or email " });
             }
             var token = GenerateJwtToken(user);
             return Ok(token);
@@ -50,7 +49,7 @@ namespace E_GameStore.Controllers
             var existingUser = _dBCotext.Users.FirstOrDefault(u => u.username == registerDto.username || u.email == registerDto.email);
             if (existingUser != null)
             {
-                return BadRequest(new Exception("Username or email already exists"));
+                return BadRequest(new { Message = "Username or email already exists" });
             }
             var hashedPassword = BCrypt.HashPassword(registerDto.password);
             var user = new User
@@ -67,7 +66,7 @@ namespace E_GameStore.Controllers
         private TokenDto GenerateJwtToken(User user)
         {
             string role;
-            var claims = new List<System.Security.Claims.Claim>();
+            var claims = new List<Claim>();
             claims.Add(new(ClaimTypes.NameIdentifier, user.Id.ToString()));
             claims.Add(new (ClaimTypes.Name, user.username));
             if (user.isAdmin)
@@ -84,7 +83,7 @@ namespace E_GameStore.Controllers
 
             var tokenSettings=new JwtSecurityToken(
                 claims: claims,
-                expires: DateTime.Now.AddDays(1),
+                expires: DateTime.UtcNow.AddDays(1),
                 signingCredentials: creds
                 );
             var token = new JwtSecurityTokenHandler().WriteToken(tokenSettings);

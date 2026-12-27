@@ -1,5 +1,4 @@
-﻿using BCryptNet;
-using E_GameStore.Models;
+﻿using E_GameStore.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace E_GameStore.Context
@@ -16,7 +15,7 @@ namespace E_GameStore.Context
             modelBuilder.Entity<Models.Game>().HasKey(g => g.QRCode);
             
             modelBuilder.Entity<LookUp>().HasData(
-                new LookUp { Id = 1, majorId=0,minorId=1,name="Catagory" },
+                new LookUp { Id = 1, majorId=0,minorId=1,name="Category" },
                 new LookUp { Id = 2, majorId=0,minorId=2,name="RPG"},
                 new LookUp { Id = 3, majorId=0,minorId=3,name="Story mode"},
                 new LookUp { Id = 4, majorId=0,minorId=4,name="Online mode"},
@@ -32,8 +31,8 @@ namespace E_GameStore.Context
 
         }
         // Tables
-        public DbSet<Models.User> Users { get; set; }
-        public DbSet<Models.Game> Games { get; set; }
-        public DbSet<Models.LookUp> LookUps { get; set; }
+        public DbSet<User> Users { get; set; }
+        public DbSet<Game> Games { get; set; }
+        public DbSet<LookUp> LookUps { get; set; }
     }
 }

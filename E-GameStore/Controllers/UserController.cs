@@ -6,6 +6,7 @@ using E_GameStore.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace E_GameStore.Controllers
 {
@@ -49,6 +50,7 @@ namespace E_GameStore.Controllers
                             where u.Id == id
                             select new UserDto
                             {
+                                Id = u.Id,
                                 username = u.username,
                                 email = u.email
                             }).FirstOrDefault();
@@ -75,6 +77,12 @@ namespace E_GameStore.Controllers
                 {
                     return NotFound();
                 }
+                var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var isAdmin = User.IsInRole("Admin");
+                if (!isAdmin && currentUserId != id.ToString())
+                {
+                    return Forbid();
+                }
                 _dBCotext.Users.Remove(user);
                 _dBCotext.SaveChanges();
                 return Ok("Done");
@@ -94,11 +102,17 @@ namespace E_GameStore.Controllers
                 {
                     return NotFound();
                 }
+                var currentUserId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                var isAdmin = User.IsInRole("Admin");
+                if (!isAdmin && currentUserId != id.ToString())
+                {
+                    return Forbid();
+                }
                 user.username = userDto.username;
                 user.email = userDto.email;
                 user.hashedPassword = BCrypt.HashPassword(userDto.password);
                 _dBCotext.SaveChanges();
-                return Ok(new UserDto { username = user.username, email = user.email });
+                return Ok(new UserDto { Id = user.Id, username = user.username, email = user.email });
             }
             catch (Exception ex)
             {

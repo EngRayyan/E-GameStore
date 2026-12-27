@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace E_GameStore.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20261219072842_makeUserIdnullable")]
-    partial class makeUserIdnullable
+    [Migration("20261227125715_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -32,6 +32,9 @@ namespace E_GameStore.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("QRCode"));
 
+                    b.Property<int?>("categoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("gameName")
                         .HasColumnType("nvarchar(max)");
 
@@ -42,6 +45,8 @@ namespace E_GameStore.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("QRCode");
+
+                    b.HasIndex("categoryId");
 
                     b.HasIndex("userId");
 
@@ -76,7 +81,7 @@ namespace E_GameStore.Migrations
                             Id = 1,
                             majorId = 0,
                             minorId = 1,
-                            name = "Catagory"
+                            name = "Category"
                         },
                         new
                         {
@@ -127,7 +132,7 @@ namespace E_GameStore.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("hashPassword")
+                    b.Property<string>("hashedPassword")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -153,7 +158,7 @@ namespace E_GameStore.Migrations
                         {
                             Id = 1,
                             email = "admin@example.com",
-                            hashPassword = "$2a$11$XWwj8tbRJ5THfatuWSihn.K77BKtiEfw/ttZWwwioRhtV3l.CaG7W",
+                            hashedPassword = "$2a$11$XpugpmCN8ps/NdVOSquAd.x1fiwUkfea6StbXY7f2ly8PLn2RRGte",
                             isAdmin = true,
                             username = "admin"
                         });
@@ -161,9 +166,15 @@ namespace E_GameStore.Migrations
 
             modelBuilder.Entity("E_GameStore.Models.Game", b =>
                 {
+                    b.HasOne("E_GameStore.Models.LookUp", "category")
+                        .WithMany()
+                        .HasForeignKey("categoryId");
+
                     b.HasOne("E_GameStore.Models.User", "user")
                         .WithMany()
                         .HasForeignKey("userId");
+
+                    b.Navigation("category");
 
                     b.Navigation("user");
                 });
