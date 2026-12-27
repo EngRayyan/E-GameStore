@@ -3,6 +3,7 @@ using E_GameStore.Dtos;
 using E_GameStore.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace E_GameStore.Controllers
@@ -23,7 +24,19 @@ namespace E_GameStore.Controllers
         {
             try
             {
-                var games = _dBCotext.Games.ToList();
+                var games = _dBCotext.Games
+                    .Include(g=>g.category)
+                    .Include(g=>g.user)
+                    .Select(g=> new GameDto
+                    {
+                        QRCode = g.QRCode,
+                        gameName = g.gameName,
+                        price = g.price,
+                        username = g.user != null ? g.user.username : null,
+                        category = g.category != null ? g.category.name : null
+                    })
+                    .ToList();
+                if (games.Count == 0) { return NotFound(new { message = "No games found" }); }
                 return Ok(games);
             }
             catch (Exception ex)

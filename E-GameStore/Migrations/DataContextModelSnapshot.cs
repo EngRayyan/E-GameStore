@@ -155,7 +155,7 @@ namespace E_GameStore.Migrations
                         {
                             Id = 1,
                             email = "admin@example.com",
-                            hashedPassword = "$2a$11$XpugpmCN8ps/NdVOSquAd.x1fiwUkfea6StbXY7f2ly8PLn2RRGte",
+                            hashedPassword = "$2a$11$Uvif9QD.7uoTY3Grh30DG.EqWsfCXhW0sLgB5hfXNMEWeqwV.L43O",
                             isAdmin = true,
                             username = "admin"
                         });
